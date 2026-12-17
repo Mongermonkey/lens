@@ -12,11 +12,11 @@ L'interfaccia e le lezioni sono in italiano.
 
 75 schede con formule, esempi numerici ed esercizi con soluzioni.
 
-| Parte | Percorso | Argomenti | Schede |
-| --- | --- | --- | --- |
-| Teoria | Algebra lineare | Introduzione, vettori, matrici, tensori | 60 |
-| Teoria | Reti neurali | Dal singolo neurone all'addestramento di una rete | 9 |
-| Pratica | PyTorch | Tipi di dato, dispositivi, memoria, gradienti | 6 |
+| Percorso | Argomenti | Schede |
+| --- | --- | --- |
+| Algebra lineare | Introduzione, vettori, matrici, tensori | 60 |
+| Reti neurali | Dal singolo neurone all'addestramento di una rete | 9 |
+| PyTorch | Tipi di dato, dispositivi, memoria, gradienti | 6 |
 
 ### Sperimenta con i tensori
 
