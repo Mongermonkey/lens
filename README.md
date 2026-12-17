@@ -35,6 +35,8 @@ I progressi nel corso e le reti create restano salvati nel browser.
 
 ## Avvio
 
+LENS è scritta in HTML, CSS e JavaScript, senza framework, e funziona interamente nel browser. Node.js serve solo ad avviarla sul proprio PC: fa girare [Vite](https://vite.dev/), il server locale che fornisce i file al browser.
+
 ### 1. Installa il necessario
 
 - [Node.js](https://nodejs.org/) 22 o successivo
@@ -101,8 +103,6 @@ lens/
 ├── lessons/           testi delle lezioni (Markdown) e course.json
 └── vendor/            KaTeX e Marked
 ```
-
-L'app è scritta in HTML, CSS e JavaScript, senza framework.
 
 ## Aggiungere o modificare una lezione
 
