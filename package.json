@@ -1,0 +1,12 @@
+{
+  "name": "lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learn & Experiment with Neural Systems",
+  "scripts": {
+    "dev": "vite lens --open"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

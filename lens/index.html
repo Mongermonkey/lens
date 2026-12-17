@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LENS</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lessons.css">
+<link rel="stylesheet" href="network.css">
+<link rel="stylesheet" href="dashboard.css">
+<!-- schermata di caricamento: stile in linea, così compare prima che gli altri file siano scaricati -->
+<style>
+#boot { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: #f6f7f9; font-family: "Segoe UI", system-ui, sans-serif; color: #1f2933; transition: opacity .35s ease, visibility .35s; }
+#boot.out { opacity: 0; visibility: hidden; }
+#boot .bgrid { display: grid; grid-template-columns: repeat(3, 18px); gap: 6px; }
+#boot .bgrid i { width: 18px; height: 18px; border-radius: 4px; background: #3156d3; opacity: .15; animation: bpulse 1.2s ease-in-out infinite; }
+@keyframes bpulse { 0%, 100% { opacity: .15; transform: scale(.85); } 40% { opacity: 1; transform: scale(1); } }
+#boot h1 { margin: 0; font-size: 30px; letter-spacing: .5px; font-weight: 700; }
+#boot h1 span { color: #3156d3; }
+#boot .bbar { width: 220px; height: 4px; border-radius: 2px; background: #dfe3e8; overflow: hidden; }
+#boot .bbar div { height: 100%; width: 0; background: #3156d3; border-radius: 2px; transition: width .2s ease; }
+#boot p { margin: 0; font-size: 13px; color: #6b7785; }
+</style>
+</head>
+<body>
+<!-- schermata di caricamento: resta visibile finché lezioni, font e KaTeX non sono pronti (vedi lessons.js, bootDone) -->
+<div id="boot" role="status" aria-live="polite">
+  <div class="bgrid"><i style="animation-delay:0.00s"></i><i style="animation-delay:0.12s"></i><i style="animation-delay:0.24s"></i><i style="animation-delay:0.12s"></i><i style="animation-delay:0.24s"></i><i style="animation-delay:0.36s"></i><i style="animation-delay:0.24s"></i><i style="animation-delay:0.36s"></i><i style="animation-delay:0.48s"></i></div>
+  <h1><span>LENS</span></h1>
+  <div class="bbar"><div id="bootBar"></div></div>
+  <p id="bootMsg">caricamento…</p>
+</div>
+<script>
+// se uno script non parte, la schermata di caricamento si chiude comunque e l'errore viene mostrato
+(() => {
+  let last = '';
+  addEventListener('error', e => { last = e.message || (e.target && e.target.src ? 'file non caricato: ' + e.target.src : last); }, true);
+  setTimeout(() => {
+    const el = document.getElementById('boot'); if (!el || el.classList.contains('out')) return;
+    el.remove(); alert('Il caricamento non si è concluso.' + (last ? '\nErrore: ' + last : '') + '\nProva a ricaricare la pagina.');
+  }, 20000);
+})();
+</script>
+<!-- i testi con data-i18n / data-i18n-title / data-i18n-ph vengono impostati da app.js (TXT) -->
+<header>
+  <!-- torna alla dashboard (dashboard.js) -->
+  <button id="homeBtn" type="button" title="Dashboard" aria-label="Dashboard"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
+  <h1><span>LENS</span></h1>
+  <p data-i18n="subtitle">Learn &amp; Experiment with Neural Systems</p>
+</header>
+
+<!-- dashboard: pagina iniziale con le parti dell'app, riempita da dashboard.js -->
+<main id="dash"></main>
+
+<!-- pagina delle lezioni: a sinistra il contenuto della card, a destra il grafico (lo stage viene spostato qui) -->
+<div id="learn" hidden>
+  <section id="lessonPane">
+    <div id="lessonNav">
+      <button id="tocBtn" aria-haspopup="true" aria-expanded="false"></button>
+      <div id="chapTabs" class="seg"></div>
+      <span id="lessonPos"></span>
+      <div id="toc" hidden></div>
+    </div>
+    <div id="lessonProgress"><div></div></div>
+    <article id="lessonCard"></article>
+    <div id="lessonFoot">
+      <button id="prevCard"></button>
+      <span id="lessonCrumb"></span>
+      <button id="nextCard" class="primary"></button>
+    </div>
+  </section>
+  <section id="lessonGraph">
+    <div id="lessonSheets" hidden></div>
+    <div id="sceneBar">
+      <div id="sceneSteps"></div>
+      <div id="sceneCaption"></div>
+      <div id="sceneCtl"></div>
+    </div>
+    <div id="graphHost"><div id="sheetFormulas" hidden></div></div>   <!-- sheetFormulas: formule da applicare, sopra il grafico (esercizi) -->
+  </section>
+</div>
+
+<div id="app">
+  <aside id="side">
+    <details class="sec">
+      <summary><h2>Shape</h2></summary>
+      <div class="row">
+        <label><span data-i18n="order">Ordine</span>
+          <select id="order">
+            <option value="0" data-i18n="ord0">0 · scalare</option>
+            <option value="1" data-i18n="ord1">1 · vettore</option>
+            <option value="2" data-i18n="ord2">2 · matrice</option>
+            <option value="3" data-i18n="ord3">3 · tensore</option>
+            <option value="4" data-i18n="ord4">4 · tensore</option>
+            <option value="5" data-i18n="ord5">5 · tensore</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" id="dims"></div>
+      <div class="row">
+        <button id="applyShape" class="primary" data-i18n="applyShape">Applica shape</button>
+      </div>
+      <div class="row fills">
+        <span data-i18n="fill">Riempi:</span>
+        <button data-fill="seq">0, 1, 2, …</button>
+        <button data-fill="rand" data-i18n="fillRand">casuali</button>
+        <button data-fill="zero" data-i18n="fillZero">zeri</button>
+        <button data-fill="one" data-i18n="fillOne">uni</button>
+      </div>
+    </details>
+
+    <details class="sec">
+      <summary><h2 data-i18n="ops">Operazioni</h2></summary>
+      <!-- elenco delle operazioni: cliccandone una si apre il popup con i dettagli -->
+      <details class="opgrp">
+        <summary><h3 data-i18n="opsUnary">Sul tensore corrente</h3></summary>
+        <div class="oplist" data-group="u"></div>
+        <div class="row"><button id="undo" data-i18n="undo">↶ Annulla</button></div>
+      </details>
+      <details class="opgrp">
+        <summary><h3 data-i18n="opsBinary">Tra due tensori</h3></summary>
+        <p class="hint" data-i18n="opsBinaryHint">Il risultato si apre in un nuovo foglio.</p>
+        <div class="oplist" data-group="b"></div>
+      </details>
+      <div id="opMsg"></div>
+    </details>
+  </aside>
+
+  <main>
+    <div id="toolbar">
+      <div class="group">
+        <label><span data-i18n="indices">indici</span>
+          <select id="optBase">
+            <option value="0" data-i18n="base0">da 0 (NumPy)</option>
+            <option value="1" data-i18n="base1">da 1 (matematica)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <!-- piano cartesiano 2D, usato dalle lezioni sulle card geometriche -->
+      <canvas id="plane" hidden></canvas>
+      <div id="planeInfo" hidden></div>
+      <div id="tip"></div>
+      <div id="rotPad" data-i18n-title="rotPad" title="Ruota di 90°">
+        <button data-rot="0,-1" class="up" data-i18n-title="rotUp" title="Ruota in su di 90°">↑</button>
+        <button data-rot="1,-1" class="left" data-i18n-title="rotLeft" title="Ruota a sinistra di 90°">←</button>
+        <button data-rot="1,1" class="right" data-i18n-title="rotRight" title="Ruota a destra di 90°">→</button>
+        <button data-rot="0,1" class="down" data-i18n-title="rotDown" title="Ruota in giù di 90°">↓</button>
+        <button data-rot="2,1" class="ccw" data-i18n-title="rotCcw" title="Ruota in senso antiorario di 90°">↺</button>
+        <button data-rot="2,-1" class="cw" data-i18n-title="rotCw" title="Ruota in senso orario di 90°">↻</button>
+        <button id="rotHome" class="home" data-i18n-title="rotHome" title="Torna alla vista frontale">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+            <!-- quattro "L" centrali, ciascuna ruotata di 90° attorno al centro -->
+            <path d="M14.5 4V9.5H20M20 14.5H14.5V20M9.5 20V14.5H4M4 9.5H9.5V4"/>
+          </svg>
+        </button>
+        <!-- ancora agli assi: al rilascio della rotazione il grafico si allinea agli assi -->
+        <!-- modalità di rotazione (app.js, renderSnapBtn): ancora agli assi → bloccata → libera -->
+        <button id="snapBtn" class="snap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2"/>
+            <path d="M12 6.5V21M8 10h8"/>
+            <path d="M4.5 13.5c0 4.2 3.4 7.5 7.5 7.5s7.5-3.3 7.5-7.5"/>
+            <path d="M3 15l1.5-1.5L6 15M18 15l1.5-1.5L21 15"/>
+          </svg>
+        </button>
+      </div>
+      <!-- appunti per i conti, solo nei fogli di esercizi: si svuotano cambiando esercizio (lessons.js, renderSheetTabs) -->
+      <!-- due colonne divise da una barra trascinabile; la posizione della barra viene ricordata -->
+      <div id="scratch" hidden>
+        <textarea spellcheck="false" placeholder="Appunti e conti…"></textarea>
+        <div class="sbar" title="Trascina per spostare la divisione"></div>
+        <textarea spellcheck="false"></textarea>
+      </div>
+      <!-- schermata dei valori: copre il grafico, che sotto resta attivo e si aggiorna -->
+      <div id="valView" hidden>
+        <h2 data-i18n="values">Valori</h2>
+        <p class="hint" id="tablesHint"></p>
+        <div id="tables"></div>
+        <!-- Data: il tensore in notazione a liste NumPy, modificabile e ricaricabile -->
+        <div class="vsec">
+          <h2 data-i18n="listNotation">Notazione NumPy</h2>
+          <textarea id="txt" spellcheck="false" rows="8"></textarea>
+          <div class="row">
+            <button id="loadTxt" data-i18n="loadTxt">Carica dal testo</button>
+            <span id="txtErr" class="err"></span>
+          </div>
+        </div>
+      </div>
+      <button id="viewToggle"></button>
+      <!-- fogli: T1…T9 e "+" per aggiungere un tensore -->
+      <div id="sheets"></div>
+      <button id="delSheet">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="bottom">
+      <div id="selPanel">
+        <h2 data-i18n="selection">Selezione</h2>
+        <div id="selRow">
+          <div id="selLeft">
+            <div class="seg" id="selMode">
+              <button data-mode="none" data-i18n="modeNone">nessuna</button>
+              <button data-mode="elem" data-i18n="modeElem">elemento</button>
+              <button data-mode="fiber" data-i18n="modeFiber">fibra</button>
+              <button data-mode="slice" data-i18n="modeLayer">strato</button>
+            </div>
+            <div id="selCtl"></div>
+          </div>
+          <div id="selExt"></div>
+        </div>
+      </div>
+      <div id="info"></div>
+    </div>
+  </main>
+</div>
+
+<!-- free mode, reti neurali: contenuti generati da network.js -->
+<div id="netApp">
+  <aside id="netSide">
+    <details class="sec" open>
+      <summary><h2>Struttura</h2></summary>
+      <div id="netLayers"></div>
+      <button id="netAddLayer">+ strato nascosto</button>
+    </details>
+    <details class="sec" open>
+      <summary><h2>Pesi e bias</h2></summary>
+      <p class="hint">Cambia tutti i pesi e i bias insieme. Per cambiarne uno solo, clicca sul disegno.</p>
+      <div class="row">
+        <button id="netRand">casuali</button><button id="netZero">zeri</button><button id="netOne">uni</button>
+      </div>
+    </details>
+    <details class="sec" open>
+      <summary><h2>Nuova rete</h2></summary>
+      <p class="hint">La rete si apre in un nuovo foglio.</p>
+      <div id="netTpl"></div>
+      <label for="netSizes"><b>Su misura</b></label>
+      <p class="hint">Scrivi quanti ingressi, poi quanti neuroni in ogni strato. L'ultimo è lo strato di uscita.</p>
+      <div class="row"><input id="netSizes" placeholder="es. 3, 4, 2" autocomplete="off"><button id="netCreate" class="primary">Crea</button></div>
+      <div id="netErr" class="err" role="alert"></div>
+    </details>
+  </aside>
+  <div id="netMain">
+    <div id="netStage">
+      <svg id="netSvg" role="group" aria-label="Disegno della rete neurale"></svg>
+      <div id="netTables" hidden></div>
+      <div id="netSheets"></div>
+      <div id="netTools"><button id="netUndo">↶ Annulla</button><button id="netView">Matrici</button><button id="netDel">Elimina rete</button></div>
+    </div>
+    <div id="netPanel"></div>
+  </div>
+</div>
+
+<!-- finestra di conferma (eliminazione tensore o rete) -->
+<div id="confirmDlg" class="dlg" hidden role="alertdialog" aria-modal="true" aria-labelledby="cdTitle" aria-describedby="cdText">
+  <div class="cd-card">
+    <div class="cd-head">
+      <div class="cd-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>
+        </svg>
+      </div>
+      <h3 id="cdTitle"></h3>
+    </div>
+    <p id="cdText"></p>
+    <div id="cdInfo"></div>
+    <p id="cdNote"></p>
+    <p id="cdWarn"></p>
+    <div class="cd-actions">
+      <button id="cdCancel"></button>
+      <button id="cdOk" class="danger"></button>
+    </div>
+  </div>
+</div>
+
+<!-- popup dei dettagli di un'operazione -->
+<div id="opDlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="odTitle" aria-describedby="odDesc">
+  <div class="cd-card od-card">
+    <div class="cd-head">
+      <div class="od-sym" id="odSym"></div>
+      <div><h3 id="odTitle"></h3><div class="od-np" id="odNp"></div></div>
+    </div>
+    <p id="odDesc"></p>
+    <p id="odCtx"></p>
+    <div id="odBody"></div>
+    <pre id="odPrev"></pre>
+    <div class="cd-actions">
+      <button id="odCancel"></button>
+      <button id="odOk" class="primary"></button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="app.js"></script>
+<script src="plane.js"></script>
+<script src="vendor/marked/marked.umd.js"></script>
+<script src="dashboard.js"></script>
+<script src="lessons.js"></script>
+<script src="network.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+{
+  "chapters": [
+    {
+      "id": "intro",
+      "group": "Algebra lineare",
+      "desc": "Scalari, vettori, matrici e tensori: una prima panoramica.",
+      "part": "Teoria",
+      "title": "Introduzione",
+      "sections": [
+        {
+          "title": "",
+          "cards": [
+            "0-intro/0-vettori-matrici-e-tensori-intro"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vettori",
+      "group": "Algebra lineare",
+      "desc": "Che cosa sono, le operazioni, le norme, gli angoli e le basi.",
+      "part": "Teoria",
+      "title": "1. Vettori",
+      "sections": [
+        {
+          "title": "1.1 Che cos'è un vettore?",
+          "cards": [
+            "1-vettori/1.1-che-cos-e-un-vettore"
+          ]
+        },
+        {
+          "title": "1.2 Vettori riga e vettori colonna",
+          "cards": [
+            "1-vettori/1.2-vettori-riga-e-vettori-colonna"
+          ]
+        },
+        {
+          "title": "1.3 Le componenti di un vettore",
+          "cards": [
+            "1-vettori/1.3-le-componenti-di-un-vettore"
+          ]
+        },
+        {
+          "title": "1.4 Operazioni fondamentali sui vettori",
+          "cards": [
+            "1-vettori/1.4.1-addizione",
+            "1-vettori/1.4.2-moltiplicazione-per-uno-scalare",
+            "1-vettori/1.4.3-prodotto-scalare-dot-product",
+            "1-vettori/1.4.4-norma-di-un-vettore",
+            "1-vettori/1.4.5-distanza-tra-vettori",
+            "1-vettori/1.4.6-prodotto-scalare-e-angolo-tra-vettori",
+            "1-vettori/1.4.7-vector-normalization-normalizzazione",
+            "1-vettori/1.4.8-linear-combination-combinazione-lineare",
+            "1-vettori/1.4.9-proiezione"
+          ]
+        },
+        {
+          "title": "1.5 Proprietà dei vettori",
+          "cards": [
+            "1-vettori/1.5.1-ortogonalita",
+            "1-vettori/1.5.2-linear-independence-indipendenza-lineare",
+            "1-vettori/1.5.3-spazio",
+            "1-vettori/1.5.4-basis-base",
+            "1-vettori/1.5.5-span"
+          ]
+        },
+        {
+          "title": "Esercizi",
+          "exercise": true,
+          "cards": [
+            "1-vettori/1.6-esercizi-sui-vettori"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrici",
+      "group": "Algebra lineare",
+      "desc": "Operazioni, determinante, inversa e trasformazioni lineari.",
+      "part": "Teoria",
+      "title": "2. Matrici",
+      "sections": [
+        {
+          "title": "2.1 Che cos'è una matrice?",
+          "cards": [
+            "2-matrici/2.1-che-cos-e-una-matrice"
+          ]
+        },
+        {
+          "title": "2.2 Righe e colonne come vettori",
+          "cards": [
+            "2-matrici/2.2-righe-e-colonne-come-vettori"
+          ]
+        },
+        {
+          "title": "2.3 Gli elementi di una matrice",
+          "cards": [
+            "2-matrici/2.3-gli-elementi-di-una-matrice"
+          ]
+        },
+        {
+          "title": "2.4 Matrici particolari",
+          "cards": [
+            "2-matrici/2.4-matrici-particolari"
+          ]
+        },
+        {
+          "title": "2.5 Operazioni fondamentali sulle matrici",
+          "cards": [
+            "2-matrici/2.5.1-addizione",
+            "2-matrici/2.5.2-moltiplicazione-per-uno-scalare",
+            "2-matrici/2.5.3-trasposizione-transpose",
+            "2-matrici/2.5.4-norma-di-una-matrice-frobenius",
+            "2-matrici/2.5.5-prodotto-matrice-vettore",
+            "2-matrici/2.5.6-prodotto-elemento-per-elemento-hadamard",
+            "2-matrici/2.5.7-prodotto-tra-matrici-matrix-multiplication"
+          ]
+        },
+        {
+          "title": "2.6 Proprietà delle matrici",
+          "cards": [
+            "2-matrici/2.6.1-determinante",
+            "2-matrici/2.6.2-matrice-aggiunta",
+            "2-matrici/2.6.3-matrice-inversa",
+            "2-matrici/2.6.4-rango-rank",
+            "2-matrici/2.6.5-matrici-singolari"
+          ]
+        },
+        {
+          "title": "2.7 Matrici come trasformazioni lineari",
+          "cards": [
+            "2-matrici/2.7.1-matrici-come-trasformazioni-lineari",
+            "2-matrici/2.7.2-vettori-della-base-canonica-e-colonne-di-una-mat",
+            "2-matrici/2.7.3-autovalori-e-autovettori-eigenvalues-and-eigenve",
+            "2-matrici/2.7.4-determinante-e-trasformazioni-lineari"
+          ]
+        },
+        {
+          "title": "Esercizi",
+          "exercise": true,
+          "cards": [
+            "2-matrici/2.8-esercizi-sulle-matrici"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tensori",
+      "group": "Algebra lineare",
+      "desc": "Shape, assi, operazioni e prodotti tra tensori.",
+      "part": "Teoria",
+      "title": "3. Tensori",
+      "sections": [
+        {
+          "title": "3.1 Che cos'è un tensore?",
+          "cards": [
+            "3-tensori/3.1-che-cos-e-un-tensore"
+          ]
+        },
+        {
+          "title": "3.2 Shape e assi",
+          "cards": [
+            "3-tensori/3.2-shape-e-assi"
+          ]
+        },
+        {
+          "title": "3.3 Gli elementi di un tensore",
+          "cards": [
+            "3-tensori/3.3-gli-elementi-di-un-tensore"
+          ]
+        },
+        {
+          "title": "3.4 Tensori e dati",
+          "cards": [
+            "3-tensori/3.4-tensori-e-dati"
+          ]
+        },
+        {
+          "title": "3.5 Operazioni fondamentali sui tensori",
+          "cards": [
+            "3-tensori/3.5.1-operazioni-elemento-per-elemento",
+            "3-tensori/3.5.2-broadcasting",
+            "3-tensori/3.5.3-riduzioni-lungo-un-asse",
+            "3-tensori/3.5.4-reshape",
+            "3-tensori/3.5.5-permutazione-degli-assi",
+            "3-tensori/3.5.6-prodotto-tra-tensori",
+            "3-tensori/3.5.7-concatenazione-e-stacking"
+          ]
+        },
+        {
+          "title": "3.6 Prodotti e trasformazioni tensoriali",
+          "cards": [
+            "3-tensori/3.6.1-prodotto-esterno-tra-vettori-prodotto-tensoriale",
+            "3-tensori/3.6.2-contrazione-e-notazione-di-einstein",
+            "3-tensori/3.6.3-prodotto-lungo-un-asse-mode-n-product",
+            "3-tensori/3.6.4-matricizzazione-unfolding",
+            "3-tensori/3.6.5-prodotto-esterno-tra-tensori-di-ordine-qualsiasi",
+            "3-tensori/3.6.6-contrazione-su-piu-assi",
+            "3-tensori/3.6.7-prodotto-di-kronecker"
+          ]
+        },
+        {
+          "title": "3.7 Rango e decomposizioni tensoriali",
+          "cards": [
+            "3-tensori/3.7.1-rango-di-un-tensore",
+            "3-tensori/3.7.2-decomposizioni-tensoriali-cp-e-tucker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reti-neurali",
+      "group": "Reti neurali",
+      "desc": "Dal singolo neurone all'addestramento di una rete.",
+      "part": "Teoria",
+      "title": "1. Reti neurali",
+      "sections": [
+        {
+          "title": "1.1 Che cos'è una rete neurale?",
+          "cards": [
+            "reti-neurali/1.1-che-cos-e-una-rete-neurale"
+          ]
+        },
+        {
+          "title": "1.2 Il neurone",
+          "cards": [
+            "reti-neurali/1.2-il-neurone"
+          ]
+        },
+        {
+          "title": "1.3 La funzione di attivazione",
+          "cards": [
+            "reti-neurali/1.3-la-funzione-di-attivazione"
+          ]
+        },
+        {
+          "title": "1.4 Lo strato",
+          "cards": [
+            "reti-neurali/1.4-lo-strato"
+          ]
+        },
+        {
+          "title": "1.5 Forward pass",
+          "cards": [
+            "reti-neurali/1.5-forward-pass"
+          ]
+        },
+        {
+          "title": "1.6 La funzione di perdita",
+          "cards": [
+            "reti-neurali/1.6-la-funzione-di-perdita"
+          ]
+        },
+        {
+          "title": "1.7 Derivata e gradiente",
+          "cards": [
+            "reti-neurali/1.7-derivata-e-gradiente"
+          ]
+        },
+        {
+          "title": "1.8 L'addestramento",
+          "cards": [
+            "reti-neurali/1.8-l-addestramento"
+          ]
+        },
+        {
+          "title": "Esercizi",
+          "exercise": true,
+          "cards": [
+            "reti-neurali/1.9-esercizi-sulle-reti-neurali"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "group": "PyTorch",
+      "desc": "I tensori nel codice: tipi di dato, dispositivi, memoria e gradienti.",
+      "part": "Pratica",
+      "title": "1. PyTorch",
+      "sections": [
+        {
+          "title": "1.1 Tensori in PyTorch",
+          "cards": [
+            "pytorch/1.1-tensori-in-pytorch"
+          ]
+        },
+        {
+          "title": "1.2 Tipo di dato (dtype)",
+          "cards": [
+            "pytorch/1.2-tipo-di-dato-dtype"
+          ]
+        },
+        {
+          "title": "1.3 Dispositivo (CPU e GPU)",
+          "cards": [
+            "pytorch/1.3-dispositivo-cpu-e-gpu"
+          ]
+        },
+        {
+          "title": "1.4 Memoria: storage e stride",
+          "cards": [
+            "pytorch/1.4-memoria-storage-e-stride"
+          ]
+        },
+        {
+          "title": "1.5 Viste e copie",
+          "cards": [
+            "pytorch/1.5-viste-e-copie"
+          ]
+        },
+        {
+          "title": "1.6 Autograd: tensori e gradienti",
+          "cards": [
+            "pytorch/1.6-autograd-tensori-e-gradienti"
+          ]
+        }
+      ]
+    }
+  ]
+}

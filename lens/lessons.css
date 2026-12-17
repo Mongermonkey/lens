@@ -1,0 +1,210 @@
+/* ---------------------------------------------------------------- modalità e pagina delle lezioni */
+#app[hidden], #learn[hidden], #lessonSheets[hidden], #sheetFormulas[hidden], #toc[hidden], #plane[hidden], #planeInfo[hidden], #sceneSteps[hidden] { display: none !important; }
+
+#learn { flex: 1; display: flex; min-height: 0; }
+#lessonPane { width: 50%; flex-shrink: 0; display: flex; flex-direction: column; min-height: 0;
+  background: var(--panel); border-right: 1px solid var(--line); position: relative; }
+#lessonGraph { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 0; border-bottom: none; }   /* annulla lo stile generico di section */
+#graphHost { flex: 1; position: relative; min-height: 0; }
+#graphHost #stage { position: absolute; inset: 0; min-height: 0; }
+/* fogli della card: uno per esempio */
+#lessonSheets { flex-shrink: 0; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#lessonSheets button { height: 30px; padding: 0 11px; font-size: 13px; font-weight: 600; border-radius: 8px; background: var(--panel); white-space: nowrap; }
+#lessonSheets button.active { background: #e8ecfb; color: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* formule da applicare nel foglio (esercizi): scritte direttamente sul grafico, in alto */
+#sheetFormulas { position: absolute; top: 10px; left: 14px; right: 14px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;   /* formule affiancate: stessa linea di base */ gap: 12px 30px;
+  font-size: 14.5px; color: #1f2933; pointer-events: none; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+#sheetFormulas .fx { line-height: 1.6; }
+
+/* barra di navigazione: indice, capitoli, posizione */
+#lessonNav { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); position: relative; flex-wrap: wrap; }
+#tocBtn { font-weight: 600; }
+#tocBtn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+#chapTabs button { padding: 4px 10px; font-size: 13px; }
+#lessonPos { margin-left: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#lessonProgress { height: 3px; background: var(--line); flex-shrink: 0; }
+#lessonProgress > div { height: 100%; background: var(--accent); transition: width .25s; }
+#toc { position: absolute; left: 12px; top: calc(100% + 4px); z-index: 30; width: min(440px, calc(100% - 24px)); max-height: 70vh; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px; box-shadow: 0 10px 30px rgba(15,23,42,.18); }
+#toc .tch { font-weight: 700; font-size: 13px; margin: 10px 6px 4px; color: var(--text); }
+#toc .tch:first-child { margin-top: 2px; }
+#toc .tsec { font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 8px 8px 2px; }
+#toc .tcard { display: block; width: 100%; text-align: left; border: none; background: none; padding: 4px 8px; border-radius: 6px; font-size: 13px; color: var(--text); }
+#toc .tcard.sub { padding-left: 20px; }
+#toc .tcard:hover { background: #f1f4fb; color: var(--accent); }
+#toc .tcard.on { background: #e8ecfb; color: var(--accent); font-weight: 600; }
+#toc .tcard.seen::after { content: " ✓"; color: #16a34a; font-size: 11px; }
+
+/* contenuto della card */
+#lessonCard { flex: 1; overflow-y: auto; padding: 18px 28px 30px; line-height: 1.6; font-size: 15px; }
+/* titolo della card: resta in alto mentre il testo scorre; una linea sotto appare quando il testo gli passa dietro */
+#lessonCard .ctitle { position: sticky; top: -19px; z-index: 5; margin: -19px -28px 12px; padding: 19px 28px 10px; background: var(--panel, #fff); border-bottom: 1px solid transparent; transition: border-color .15s; }
+#lessonCard .ctitle.stuck { border-bottom-color: var(--line); }
+#lessonCard .ctitle > * { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 700; color: var(--text); line-height: 1.3; font-size: 20px; }
+#lessonCard .ctitle .csec { color: #a3abb8; font-weight: 400; font-size: .8em; }
+#lessonCard .ctitle .cnum { display: inline-block; vertical-align: .12em; margin-right: 8px; padding: 2px 9px; border-radius: 6px; background: var(--accent); color: #fff; font-size: .72em; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.cbody h1, .cbody h2, .cbody h3, .cbody h4 { text-transform: none; letter-spacing: 0; color: var(--text); line-height: 1.3; }
+.cbody h1 { font-size: 24px; margin: 4px 0 12px; }
+.cbody h2 { font-size: 22px; margin: 4px 0 12px; }
+.cbody h3 { font-size: 20px; margin: 4px 0 12px; }
+.cbody h4 { font-size: 17px; margin: 14px 0 8px; }
+.cbody .cnum { display: inline-block; vertical-align: .12em; margin-right: 8px; padding: 2px 9px; border-radius: 6px; background: var(--accent); color: #fff; font-size: .72em; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.cbody p { margin: 0 0 10px; }
+.cbody ul, .cbody ol { margin: 0 0 10px; padding-left: 24px; }
+.cbody li { margin: 2px 0; }
+.cbody code, #sceneCaption code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; background: #f1f3f7; border-radius: 4px; padding: 1px 5px; }
+.cbody pre, .cbox pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; line-height: 1.45; }
+.cbody pre code, .cbox pre code { background: none; padding: 0; font-size: 12.5px; }
+.cbody table { border-collapse: collapse; margin: 6px 0 12px; }
+.cbody th, .cbody td { border: 1px solid var(--line); padding: 4px 10px; }
+.cbody th { background: #f6f8fb; font-weight: 600; }
+.cbody .katex-display, .cbox .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.cbody div.tex, .cbox div.tex { overflow-x: auto; }
+/* riquadri satellite: Machine Learning (giallo), codice (blu), immagini */
+.cbox { margin: 16px 0 8px; border-radius: 10px; padding: 10px 16px 6px; border: 1px solid; font-size: 14.5px; }
+.cbox .cbt { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; margin-bottom: 6px; }
+.cbox p { margin: 0 0 8px; }
+.cbox ul { margin: 0 0 8px; padding-left: 22px; }
+.cbox.ml { background: #fff9e6; border-color: #f2dc92; }
+.cbox.ml .cbt { color: #9a6b00; }
+.cbox.code { background: #f0f6ff; border-color: #bcd5fb; }
+.cbox.code .cbt { color: #1d5fc4; }
+.cimg { margin: 14px 0; text-align: center; }
+.cimg img { max-width: 100%; max-height: 360px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+/* esercizi: soluzioni sfocate */
+.solbar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; flex-wrap: wrap; }
+.solbar .hint { margin: 0; }
+.cbody.exercise .sol { filter: blur(5px); cursor: pointer; transition: filter .15s; user-select: none; }
+.cbody.exercise .sol.show { filter: none; user-select: text; }
+
+#lessonFoot { display: flex; align-items: stretch; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); }
+#lessonFoot button { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 6px 12px; max-width: 46%; min-width: 0; }
+#lessonFoot button small { font-size: 11.5px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#lessonFoot #nextCard { margin-left: auto; align-items: flex-end; }
+#lessonFoot #lessonCrumb { flex: 1; }
+
+/* barra della scena sopra il grafico */
+#sceneBar { flex-shrink: 0; background: var(--panel); border-bottom: 1px solid var(--line); padding: 8px 14px 12px; max-height: 42%; overflow-y: auto; }
+#sceneSteps { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+#sceneSteps .chips { display: flex; gap: 4px; overflow-x: auto; flex: 1; padding: 8px 8px; margin: -6px -7px; scrollbar-width: thin; }   /* spazio per l'effetto di sblocco, senza cambiare l'impaginazione */
+#sceneSteps .chip { white-space: nowrap; padding: 3px 9px 3px 4px; border-radius: 14px; font-size: 12.5px; display: flex; align-items: center; gap: 5px; }
+#sceneSteps .chip span { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center;
+  background: #eef1f6; color: var(--muted); font-size: 11px; font-weight: 700; }
+#sceneSteps .chip.done span { background: #dfe7fb; color: var(--accent); }
+#sceneSteps .chip.on { background: #e8ecfb; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+#sceneSteps .chip.on span { background: var(--accent); color: #fff; }
+#sceneSteps .chip.locked { opacity: .4; cursor: not-allowed; }   /* serve prima il risultato di un altro passaggio */
+/* passaggio appena sbloccato: si ingrandisce e si illumina di verde */
+#sceneSteps .chip.solved { animation: chipUnlock 1.1s ease-out 2; }   /* passaggio appena risolto */
+#sceneSteps .chip.solved span { background: #22aa5a; color: #fff; transition: background .3s; }
+@keyframes chipUnlock {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 170, 90, .65); border-color: #22aa5a; }
+  30% { transform: scale(1.1); }
+  100% { transform: scale(1); box-shadow: 0 0 0 7px rgba(34, 170, 90, 0); }
+}
+#sceneCaption { font-size: 14px; line-height: 1.5; min-height: 21px; }
+#sceneCaption:empty { display: none; }   /* senza didascalia: nessuna riga vuota in cima */
+#planeFoot > div { margin: 4px 0; white-space: nowrap; }   /* una riga per calcolo: l'altezza non cambia con i valori */
+#planeFoot > .cosrow { margin: 12px 0; }   /* 1.4.6: più spazio tra le cosine similarity */
+#planeFoot > :last-child { margin-bottom: 0; }   /* nessun margine extra sotto l'ultima riga */
+#planeFoot .pexp { height: 24px; padding: 0 8px; margin: 0 2px; font: inherit; font-size: 14px; color: inherit; border-radius: 6px; vertical-align: middle; cursor: pointer; }
+#planeFoot .pexp:hover { background: #f1f4fb; }
+#planeFoot .pcalc.open { cursor: pointer; border-left: 3px solid currentColor; padding-left: 10px; white-space: nowrap; overflow-x: auto; overflow-y: hidden; }
+#planeFoot .pcalc.open .katex .base { white-space: nowrap; }
+#planeFoot .pcalc.open .katex-display, #planeFoot .pcalc.open .katex { text-align: left; }
+#planeFoot .pfoot-t { color: var(--muted); font-size: 13px; }
+#sceneCaption .sinfo { display: inline-block; margin-right: 10px; padding: 1px 8px; border-radius: 10px; background: #f1f4fb; color: var(--muted); font-size: 12px; }
+#sceneCaption .sinfo b { color: var(--text); font-family: Consolas, monospace; font-weight: 600; }
+#sceneCtl:not(:empty) { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+/* con dei comandi: didascalia su tutta la larghezza; sotto, calcoli a sinistra e comandi a destra */
+#planeFoot { font-size: 14px; line-height: 1.5; }
+#sceneBar:has(> #sceneCtl:not(:empty)) { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(55%); column-gap: 28px; align-items: center; }
+#sceneBar:has(> #sceneCtl:not(:empty)) > #sceneSteps, #sceneBar:has(> #sceneCtl:not(:empty)) > #sceneCaption { grid-column: 1 / -1; }
+#sceneBar:has(> #sceneCtl:not(:empty)) > #planeFoot { grid-column: 1; margin-top: 8px; }
+#sceneBar:has(> #sceneCtl:not(:empty)) > #sceneCtl { grid-column: 2; }
+/* comandi con una matrice: la matrice in una colonna a sé, gli altri comandi accanto (barra più larga e più bassa) */
+/* i comandi hanno larghezza fissa e stanno sul bordo destro; i calcoli, centrati nello spazio che resta:
+   se un calcolo cambia larghezza (nuovi valori) i comandi non si spostano */
+#sceneBar:has(> #sceneCtl .pmat) { grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; }
+#sceneBar:has(> #sceneCtl .pmat) > #planeFoot { justify-self: center; }
+#sceneCtl:has(> .pctl .pmat) { display: grid; grid-template-columns: auto auto; column-gap: 16px; row-gap: 0; align-items: center; }
+#sceneCtl:has(> .pctl .pmat) .plab { min-width: 54px; }
+#sceneCtl:has(> .pctl .pmat) input[type=range] { width: 90px; }
+#sceneCtl > .pctl:has(.pmat) { grid-column: 1; grid-row: 1 / span 9; flex-wrap: nowrap; gap: 6px; }
+#sceneCtl > .pctl:has(.pmat) .plab { min-width: 0; }
+#sceneCtl > .pctl:has(.pmat) .pmat { grid-template-columns: 58px 58px; }
+#sceneCtl > .pctl:has(.pmat) .pmat input { width: 58px; }
+#sceneCtl > .pctl:not(:has(.pmat)) { grid-column: 2; margin: 3px 0; }   /* row-gap 0: le righe vuote della griglia non lasciano spazio sotto */
+#sceneCtl > .pctl:has(input[type=range]) { flex-wrap: nowrap; }
+/* opzioni di risposta degli esercizi: caselle di spunta sotto la matrice, nel grafico (posizione da drawEq) */
+.eqPick { position: absolute; z-index: 4; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }   /* altezza da drawEq: dal bordo della matrice alla sua etichetta */
+#stage:not(.lesson.eqMode) #eqPicks { display: none; }
+.eqPick .popt { display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 6px; cursor: pointer; user-select: none; white-space: nowrap; }
+.eqPick .popt:hover { background: #eef1f8; }
+.eqPick .popt input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.eqPick .popt.ok { color: #15803d; font-weight: 600; } .eqPick .popt.ok input { accent-color: #16a34a; }
+.eqPick .popt.ko { color: #dc2626; font-weight: 600; } .eqPick .popt.ko input { accent-color: #dc2626; }
+.eqPick .pfoot { display: flex; align-items: center; gap: 10px; padding-left: 8px; white-space: nowrap; }
+.eqPick.done .popt { pointer-events: none; }
+.eqPick .pgo { font-size: 13px; padding: 3px 12px; font-weight: 600; }
+/* il messaggio sta fuori dal flusso: comparendo non cambia la larghezza del blocco, che resta centrato */
+.eqPick .pfoot { position: relative; align-self: flex-start; }
+.eqPick.two { display: grid; grid-template-columns: auto auto; grid-template-rows: repeat(4, auto); grid-auto-flow: column; align-content: space-between; column-gap: 12px; }
+.eqPick.two .pfoot { grid-row: 4; grid-column: 1 / -1; justify-self: start; }
+.eqPick .pmsg { position: absolute; left: calc(100% + 10px); font-size: 13px; color: var(--muted); }
+.eqPick .pmsg.ok { color: #16a34a; font-weight: 600; }
+.eqPick .pmsg.ko { color: #dc2626; }
+.pctl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pctl .seg button.on { background: #e8ecfb; color: var(--text); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); position: relative; z-index: 1; }
+.pctl .plab { color: var(--muted); font-size: 12.5px; min-width: 64px; }
+.pctl button { font-size: 12.5px; padding: 3px 9px; }
+.pctl input[type=range] { width: 180px; }
+.pctl output { font-family: Consolas, monospace; font-size: 13px; min-width: 34px; }
+.pctl .play { width: 30px; padding: 3px 0; }
+.pmat { display: inline-grid; grid-template-columns: 58px 58px; gap: 3px; padding: 3px 7px; border-left: 2px solid var(--text); border-right: 2px solid var(--text); border-radius: 4px; }
+.pmat input { width: 58px; text-align: right; font-family: Consolas, monospace; }
+/* frecce su/giù sempre visibili: se comparissero solo al clic, il numero slitterebbe di lato */
+.pmat input::-webkit-inner-spin-button { opacity: 1; }
+.pmat input { padding-right: 2px; }
+
+/* stage dentro le lezioni: niente fogli; piano 2D al posto del visualizzatore 3D */
+#stage.lesson #sheets, #stage.lesson #delSheet { display: none; }
+#stage.lesson #viewToggle { top: 10px; }
+#stage.noPad #rotPad,   /* scene con noPad: niente pulsanti di rotazione in nessun foglio */
+#stage.planeMode #cv, #stage.planeMode #rotPad, #stage.planeMode #viewToggle, #stage.planeMode #tip, #stage.planeMode #valView { display: none; }
+/* senza pulsanti di rotazione gli appunti prendono tutta la larghezza */
+#stage.noPad #scratch, #stage.planeMode #scratch { left: 14px; }
+#stage.eqMode #viewToggle, #stage.eqMode #valView { display: none; }
+#plane { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; background: #fbfcfd; }
+#plane.drag { cursor: grabbing !important; }
+#planeOv { position: absolute; left: 12px; bottom: 12px; z-index: 5; display: flex; gap: 6px; }
+#planeOv:empty { display: none; }
+#planeOv button { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 8px; background: var(--panel); box-shadow: 0 1px 4px rgba(15,23,42,.08); }
+#planeInfo { position: absolute; left: 12px; top: 12px; z-index: 5; max-width: calc(100% - 24px); pointer-events: none;
+  background: rgba(255,255,255,.93); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; line-height: 1.7;
+  box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+
+@media (max-width: 900px) {
+  #learn { flex-direction: column; }
+  #lessonPane { width: 100%; height: 55%; border-right: none; border-bottom: 1px solid var(--line); }
+}
+
+/* caselle dei termini quiz delle equazioni (app.js, eqQuizPlace) */
+#eqQuiz { position: absolute; inset: 0; pointer-events: none; }
+#eqQuiz input { position: absolute; pointer-events: auto; box-sizing: border-box; padding: 0; text-align: center;
+  font-family: Consolas, monospace; font-weight: 700; color: #1f2933; background: rgba(255,255,255,.92);
+  border: 1.5px dashed #8f9bb3; border-radius: 6px; outline: none; }
+#eqQuiz input:focus { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,86,211,.18); }
+#eqQuiz input.ok { border: 2px solid #22aa5a; color: #157a3e; background: #e9f8ef; }
+#eqQuiz input.bad { border: 2px solid #e13c3c; color: #b42323; background: #fdecec; }
+#eqQuiz input:disabled { opacity: .55; }
+#eqQuiz .qnd { position: absolute; pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 6px;
+  font-size: 14px; white-space: nowrap; cursor: pointer; user-select: none; }
+#eqQuiz .qnd:hover { background: #eef1f8; }
+#eqQuiz .qnd input { position: static; width: 16px; height: 16px; margin: 0; border: 0; accent-color: var(--accent); cursor: pointer; }
+#eqQuiz .qnd.ok { color: #15803d; font-weight: 600; } #eqQuiz .qnd.ok input { accent-color: #16a34a; }
+#eqQuiz .qnd.bad { color: #dc2626; font-weight: 600; } #eqQuiz .qnd.bad input { accent-color: #dc2626; }
+#sceneCaption .capcalc { display: flex; gap: 40px; margin: 6px 0; white-space: nowrap; overflow-x: auto; overflow-y: hidden; }   /* calcoli affiancati, su una riga */
+@media (max-width: 1250px) { #sceneCaption .capcalc:has(> :nth-child(3)) { gap: 14px; font-size: 12.5px; } }   /* tre calcoli: ci stanno anche con la finestra stretta */
+#sceneCaption .capcalc.rows { flex-direction: column; gap: 4px; }   /* calcoli lunghi: uno per riga */
